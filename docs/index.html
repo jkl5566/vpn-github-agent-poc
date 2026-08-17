@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VPN Quick Login PoC</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">GitHub Pages + Windows Local Agent</div>
+    <h1>VPN 快速登入 PoC</h1>
+    <p class="muted">
+      此頁面不保存 AD 密碼。登入指令只會送到本機
+      <code>127.0.0.1</code> Agent。
+    </p>
+
+    <section class="status-row">
+      <span id="statusDot" class="dot"></span>
+      <div>
+        <div id="statusText">尚未檢查 Local Agent</div>
+        <small id="statusDetail"></small>
+      </div>
+    </section>
+
+    <label for="pairingToken">本機配對碼</label>
+    <div class="inline">
+      <input id="pairingToken" type="password" autocomplete="off"
+             placeholder="貼上 Agent 啟動時顯示的配對碼" />
+      <button id="saveTokenBtn" class="secondary">儲存</button>
+    </div>
+
+    <label for="profileSelect">VPN Profile</label>
+    <select id="profileSelect">
+      <option value="office-vpn">office-vpn</option>
+    </select>
+
+    <div class="actions">
+      <button id="checkBtn" class="secondary">檢查 Agent</button>
+      <button id="loginBtn" class="primary">連線 VPN</button>
+    </div>
+
+    <pre id="result" class="result">等待操作…</pre>
+
+    <p class="footnote">
+      PoC 原則：GitHub Pages 不接收、不讀取、不回傳 AD 密碼。
+    </p>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
